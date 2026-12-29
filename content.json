@@ -11,6 +11,13 @@
       "src": "uploads/3589c33aed97cb309fb88c56.jpg",
       "poster": "uploads/3589c33aed97cb309fb88c56.jpg",
       "demo": true
+    },
+    {
+      "title": "Тест",
+      "type": "image",
+      "src": "uploads/67bb2b65cd0c13f59e30887f.png",
+      "poster": "uploads/511707906fa9fe1fe3e201ae.png",
+      "demo": false
     }
   ]
 }
