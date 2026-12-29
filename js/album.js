@@ -31,7 +31,8 @@ function cover({ name }) {
   return page
 }
 
-const photoPath = /^(media|uploads)\/[\w-]+\.(jpg|png|webp)$/
+const photoPath = /^(media|uploads)\/[\w-]+\.(jpe?g|png|webp)$/i
+const videoPath = /^(media|uploads)\/[\w-]+\.mp4$/i
 
 function photo(src, description) {
   const image = element('img')
@@ -57,10 +58,42 @@ function profile({ name, bio, portrait, works }) {
   page.querySelector('.portrait').prepend(photo(portrait || 'media/portrait.webp', portrait ? 'Портрет' : 'Демопортрет'))
   if (!portrait) page.querySelector('.portrait').append(element('figcaption', '', 'Демо'))
   page.querySelector('.note p').textContent = bio || 'Погортай альбом, щоб побачити добірку фото та відео.'
-  if (bio.length > 120) page.classList.add('long')
+  if (bio?.length > 120) page.classList.add('long')
   for (const work of works.slice(0, 4)) page.querySelector('.strip').append(preview(work))
   if (!works.length) page.classList.add('minimal')
   return page
+}
+
+// Render one still so that the page-turn animation can clone it without loading 16 videos.
+const stills = new WeakMap()
+function videoStill(work) {
+  const image = element('img')
+  image.alt = work.title
+  image.draggable = false
+  if (stills.has(work)) {
+    image.src = stills.get(work)
+    return image
+  }
+  const clip = element('video')
+  clip.muted = true
+  clip.playsInline = true
+  clip.preload = 'metadata'
+  clip.onerror = () => image.replaceWith(element('span', 'missing', 'Відео недоступне'))
+  clip.onloadedmetadata = () => { clip.currentTime = Math.min(0.1, clip.duration / 2) }
+  clip.onseeked = () => {
+    const canvas = element('canvas')
+    const scale = Math.min(1, 640 / Math.max(clip.videoWidth, clip.videoHeight))
+    canvas.width = Math.round(clip.videoWidth * scale)
+    canvas.height = Math.round(clip.videoHeight * scale)
+    canvas.getContext('2d').drawImage(clip, 0, 0, canvas.width, canvas.height)
+    image.src = canvas.toDataURL('image/jpeg', 0.85)
+    stills.set(work, image.src)
+    clip.removeAttribute('src')
+    clip.load()
+  }
+  if (videoPath.test(work.src)) clip.src = './' + work.src
+  else queueMicrotask(clip.onerror)
+  return image
 }
 
 function preview(work) {
@@ -68,9 +101,10 @@ function preview(work) {
   frame.setAttribute('aria-label', work.title)
   frame.setAttribute('aria-haspopup', 'dialog')
   frame.onclick = () => display(work, frame)
-  frame.append(photo(work.poster || work.src, work.title))
+  const video = work.type === 'video'
+  frame.append(video && !work.poster ? videoStill(work) : photo(video ? work.poster : work.src, work.title))
   if (work.demo) frame.append(element('span', 'demo', 'Демо'))
-  if (work.type === 'video') frame.append(element('span', 'play'))
+  if (video) frame.append(element('span', 'play'))
   return frame
 }
 
@@ -88,7 +122,7 @@ function display(work, source) {
     }
     content.onerror = () => content.replaceWith(element('p', 'missing', 'Відео недоступне'))
     if (photoPath.test(work.poster)) content.poster = './' + work.poster
-    if (/^(media|uploads)\/[\w-]+\.mp4$/.test(work.src)) content.src = './' + work.src
+    if (videoPath.test(work.src)) content.src = './' + work.src
     else queueMicrotask(content.onerror)
   }
   media.replaceChildren(content)
@@ -268,7 +302,9 @@ async function load() {
   try {
     const response = await fetch('./content.json')
     if (!response.ok) throw new Error(response.status)
-    setup(await response.json())
+    const album = await response.json()
+    album.works ??= []
+    setup(album)
   } catch (error) {
     console.error(error)
     document.querySelector('main').textContent = 'Не вдалося завантажити альбом. Оновіть сторінку.'
