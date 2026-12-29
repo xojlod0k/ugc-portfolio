@@ -78,21 +78,75 @@ function videoStill(work) {
   clip.muted = true
   clip.playsInline = true
   clip.preload = 'metadata'
-  clip.onerror = () => image.replaceWith(element('span', 'missing', 'Відео недоступне'))
-  clip.onloadedmetadata = () => { clip.currentTime = Math.min(0.1, clip.duration / 2) }
-  clip.onseeked = () => {
-    const canvas = element('canvas')
-    const scale = Math.min(1, 640 / Math.max(clip.videoWidth, clip.videoHeight))
-    canvas.width = Math.round(clip.videoWidth * scale)
-    canvas.height = Math.round(clip.videoHeight * scale)
-    canvas.getContext('2d').drawImage(clip, 0, 0, canvas.width, canvas.height)
-    image.src = canvas.toDataURL('image/jpeg', 0.85)
-    stills.set(work, image.src)
-    clip.removeAttribute('src')
-    clip.load()
+  let settled = false
+  const cleanup = () => {
+    clip.onerror = null
+    clip.onloadedmetadata = null
+    clip.onloadeddata = null
+    clip.onseeked = null
+    clip.onended = null
+    if (clip.hasAttribute('src')) {
+      clip.removeAttribute('src')
+      clip.load()
+    }
+  }
+  const fail = () => {
+    if (settled) return
+    settled = true
+    cleanup()
+    image.replaceWith(element('span', 'missing', 'Відео недоступне'))
+  }
+  const capture = () => {
+    if (settled) return
+    try {
+      if (!clip.videoWidth || !clip.videoHeight) return fail()
+      const canvas = element('canvas')
+      const scale = Math.min(1, 640 / Math.max(clip.videoWidth, clip.videoHeight))
+      const width = Math.round(clip.videoWidth * scale)
+      const height = Math.round(clip.videoHeight * scale)
+      if (!width || !height) return fail()
+      canvas.width = width
+      canvas.height = height
+      const context = canvas.getContext('2d')
+      if (!context) return fail()
+      context.drawImage(clip, 0, 0, width, height)
+      const still = canvas.toDataURL('image/jpeg', 0.85)
+      if (!still.startsWith('data:image/')) return fail()
+      settled = true
+      cleanup()
+      image.src = still
+      stills.set(work, still)
+    } catch {
+      fail()
+    }
+  }
+  clip.onerror = fail
+  clip.onseeked = capture
+  clip.onended = () => {
+    if (clip.readyState >= 2) capture()
+    else fail()
+  }
+  clip.onloadedmetadata = () => {
+    if (!clip.videoWidth || !clip.videoHeight) return fail()
+    if (Number.isFinite(clip.duration) && clip.duration > 0) {
+      const target = Math.min(0.1, clip.duration / 2)
+      if (target > 0 && target !== clip.currentTime) {
+        try {
+          clip.currentTime = target
+          return
+        } catch {
+          // Fall through to capturing the first available frame.
+        }
+      }
+    }
+    if (clip.readyState >= 2) capture()
+    else {
+      clip.onloadeddata = capture
+      clip.preload = 'auto'
+    }
   }
   if (videoPath.test(work.src)) clip.src = './' + work.src
-  else queueMicrotask(clip.onerror)
+  else queueMicrotask(fail)
   return image
 }
 
