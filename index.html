@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebc1c1">
+  <title>UGC Portfolio</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="preload" href="./fonts/Parisienne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./media/leopard.webp" as="image">
+  <link rel="stylesheet" href="./styles/album.css">
+  <script src="./js/album.js" type="module"></script>
+</head>
+<body>
+  <svg class="definitions" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/>
+      </filter>
+      <linearGradient id="chrome" x2="0" y2="1">
+        <stop stop-color="#242123"/><stop offset=".12" stop-color="#888688"/>
+        <stop offset=".24" stop-color="#f8feff"/><stop offset=".37" stop-color="white"/>
+        <stop offset=".44" stop-color="#c1bdbf"/><stop offset=".57" stop-color="#747677"/>
+        <stop offset=".68" stop-color="#22232a"/><stop offset=".8" stop-color="#5e5e5f"/>
+        <stop offset=".9" stop-color="#e1e0db"/><stop offset="1" stop-color="#252421"/>
+      </linearGradient>
+      <linearGradient id="reflection">
+        <stop stop-color="#28211f"/><stop offset=".06" stop-color="white"/>
+        <stop offset=".12" stop-color="#72675f"/><stop offset=".19" stop-color="#f6eeec"/>
+        <stop offset=".3" stop-color="#332b28"/><stop offset=".5" stop-color="white"/>
+        <stop offset=".72" stop-color="#c0b6af"/><stop offset=".78" stop-color="black"/>
+        <stop offset=".84" stop-color="white"/><stop offset=".94" stop-color="#776565"/>
+      </linearGradient>
+      <symbol id="wire" viewBox="0 0 64 36">
+        <path fill="#211915" d="M41 4h17v28H41z" stroke="#ece1cd" stroke-width="1" opacity=".68"/>
+        <path fill="#090605" d="M42 6h16v25H42z"/>
+        <g transform="translate(.5 3.5)" stroke="#100808" stroke-width="7" opacity=".58" fill="none">
+          <path d="M53 11Q50 5 40 5H10Q3 5 5 13M53 26Q50 19 40 19H10Q3 19 5 27"/>
+        </g>
+        <path id="rod" d="M5 3Q-2 4 1 14H7Q6 10 13 10H43Q48 10 50 14H56Q55 4 45 3Z" fill="url(#chrome)"/>
+        <use href="#rod" y="15"/>
+        <path id="shine" d="M5 3Q-2 4 1 14H7Q6 10 13 10H43Q48 10 50 14H56Q55 4 45 3Z" fill="url(#reflection)" opacity=".47"/>
+        <use href="#shine" y="15"/>
+        <path d="M4 6Q12 4 32 5M4 21Q12 19 32 20" stroke="#fff" stroke-width="1.4" fill="none"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <div class="book">
+      <div id="pages"></div>
+      <div class="binding" aria-hidden="true"></div>
+    </div>
+    <nav aria-label="Навігація альбомом">
+      <button id="contents" aria-haspopup="dialog">
+        <svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M1 1h6v6H1zM11 1h6v6h-6zM1 11h6v6H1zM11 11h6v6h-6z"/>
+        </svg>
+        Зміст
+      </button>
+      <div class="controls">
+        <button id="prev" aria-label="Попередня сторінка">
+          <svg viewBox="0 0 54 20" aria-hidden="true"><path d="M53 10H2M14 1Q11 7 2 10Q11 13 14 19"/></svg>
+        </button>
+        <output aria-live="polite"></output>
+        <button id="next" aria-label="Наступна сторінка">
+          <svg viewBox="0 0 54 20" aria-hidden="true"><path d="M1 10H52M40 1Q43 7 52 10Q43 13 40 19"/></svg>
+        </button>
+      </div>
+      <span id="section" aria-hidden="true"></span>
+    </nav>
+    <noscript>Щоб гортати альбом, увімкніть JavaScript.</noscript>
+  </main>
+  <dialog id="toc" aria-label="Зміст">
+    <form method="dialog"><button class="close" aria-label="Закрити">×</button></form>
+    <h2>Зміст</h2>
+    <div class="chapters"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="caption">
+    <form method="dialog"><button class="close" aria-label="Закрити" autofocus>×</button></form>
+    <div class="media"></div>
+    <h2 id="caption"></h2>
+  </dialog>
+</body>
+</html>

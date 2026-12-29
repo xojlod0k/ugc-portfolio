@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="metal" gradientTransform="rotate(36 .5 .5)">
+      <stop stop-color="#595452"/><stop offset=".12" stop-color="#fff"/>
+      <stop offset=".27" stop-color="#a8a8a4"/><stop offset=".4" stop-color="#fffff4"/>
+      <stop offset=".59" stop-color="#73767f"/><stop offset=".75" stop-color="white"/>
+      <stop offset=".95" stop-color="#ada194"/>
+    </linearGradient>
+    <g id="cut">
+      <path d="M50 3 64 31 50 50 36 31Z" fill="#e2e2df"/>
+      <path d="M50 3 50 20 36 31Z" fill="#8a8e99"/>
+      <path d="M50 4 50 20 64 31Z" fill="white"/>
+      <path d="M50 20 36 31 48 32Z" fill="#fffefb"/>
+      <path d="M50 20 64 31 48 32Z" fill="#b0b1ae"/>
+      <path d="M48 32 36 31 50 50Z" fill="#656775"/>
+      <path d="M48 32 64 31 50 50Z" fill="white"/>
+      <path d="M50 5 47 19 51 18Z" fill="#fff"/>
+      <path d="M54 23 63 31 57 30Z" fill="#565451"/>
+      <circle cx="50" cy="8" r="4" fill="url(#metal)"/>
+      <circle cx="49" cy="7" r="1.7" fill="white"/>
+    </g>
+  </defs>
+  <path d="m50 5 14 26 31 5-23 21 6 32-28-15-28 15 6-32L5 36l31-5Z" fill="url(#metal)" stroke="url(#metal)" stroke-width="7" stroke-linejoin="round"/>
+  <use href="#cut"/><use href="#cut" transform="rotate(72 50 50)"/>
+  <use href="#cut" transform="rotate(144 50 50)"/><use href="#cut" transform="rotate(216 50 50)"/>
+  <use href="#cut" transform="rotate(288 50 50)"/>
+  <path d="M50 29 70 44 62 67H38L30 44Z" fill="url(#metal)" stroke="#fff" stroke-width="2"/>
+  <path d="M50 29 60 51 38 67Z" fill="#fff"/>
+  <path d="m50 29 20 15-13 1Z" fill="#53545d"/>
+  <path d="m30 44 12 7-4 16Z" fill="#85818a"/>
+  <path d="m70 44-8 23-5-15Z" fill="#fff"/>
+  <path d="M41 45 55 40 60 51 48 60Z" fill="#fff"/>
+</svg>

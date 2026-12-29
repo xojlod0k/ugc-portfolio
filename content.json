@@ -1,0 +1,12 @@
+{
+  "name": "",
+  "bio": "",
+  "email": "",
+  "portrait": "",
+  "works": [
+    { "id": "beauty", "title": "У моїй косметичці", "type": "video", "src": "media/demo.mp4", "poster": "media/bag.webp", "demo": true },
+    { "id": "perfume", "title": "Аромат дня", "type": "image", "src": "media/perfume.webp", "poster": "", "demo": true },
+    { "id": "street", "title": "На вулицях міста", "type": "image", "src": "media/street.webp", "poster": "", "demo": true },
+    { "id": "gloss", "title": "Рожевий блиск", "type": "image", "src": "media/gloss.webp", "poster": "", "demo": true }
+  ]
+}
