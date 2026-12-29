@@ -23,7 +23,7 @@ content:
         options:
           maxlength: 50
       - name: bio
-        label: Про мене
+        label: Я і те, що я створюю
         type: text
         options:
           maxlength: 280

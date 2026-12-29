@@ -249,10 +249,10 @@ dialog::backdrop { background: #1e1412a6 }
 .paper { font-size: clamp(12px,1.5cqw,22px) }
 .profile header, .portrait, .note, .strip, .postcard, .address, .swatch { position: absolute }
 .profile header {
-  top: 6%; width: 31%; left: 6%; height: 42%;
-  display: grid; justify-items: center; align-content: center; gap: 2.2cqw;
+  top: 6%; width: 29%; left: 7.5%; height: 45%;
+  display: grid; justify-items: center; align-content: center; gap: 1.8cqw;
 }
-.profile h1 { font-size: 8.3cqw }
+.profile h1 { font-size: 6.2cqw; line-height: 1.02; text-wrap: balance }
 .profile header .label { max-width: 86%; text-align: center; overflow-wrap: anywhere }
 .portrait {
   left: 38%;
@@ -299,7 +299,7 @@ figcaption, .demo {
 .note p { overflow: auto; overflow-wrap: anywhere; max-height: 100%; min-height: 0; scrollbar-width: thin }
 .note .star { top: -1.6cqw; left: 43%; width: 3.3cqw; rotate: 12deg }
 .long .note { top: 7%; height: 52%; font-size: clamp(12px,1.24cqw,20px) }
-.minimal header { height: 81%; width: 48% }
+.minimal header { top: 8%; left: 8.5%; height: 48%; width: 44% }
 .minimal .portrait { left: 55%; width: 37%; height: 80%; top: 11%; rotate: 3deg }
 .minimal .note { left: 9%; width: 54%; top: 59%; height: 34% }
 .missing { font-size: .85em; display: grid; height: 100%; place-items: center; text-align: center }
@@ -323,9 +323,9 @@ figcaption, .demo {
 .empty .star { left: 14%; top: 19% }
 @media (max-aspect-ratio: 1/1) {
   .paper { font-size: clamp(12px,3.7cqw,21px) }
-  .profile header, .minimal header { top: 4%; height: 29%; left: 10%; width: 39%; gap: 4cqw }
+  .profile header, .minimal header { top: 4%; height: 29%; left: 10.5%; width: 38.5%; gap: 2.4cqw }
   .profile header .label { max-width: 100% }
-  .profile h1 { font-size: 12cqw }
+  .profile h1 { font-size: 9cqw; line-height: 1.02 }
   .portrait, .minimal .portrait { top: 5%; left: 52%; width: 42%; height: 31%; padding: 1.4cqw }
   .portrait figcaption { left: 2.2cqw; bottom: 2.2cqw }
   .clip { width: 10%; border-width: .38cqw }

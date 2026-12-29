@@ -48,7 +48,7 @@ function profile({ name, bio, portrait, works }) {
   const page = element('article', 'sheet paper profile')
   page.innerHTML = `
     <header>
-      <h1 class="script">Про мене</h1>
+      <h1 class="script">Я і те, що я створюю</h1>
       <p class="label"></p>
     </header>
     <figure class="portrait"><i class="clip"></i></figure>
@@ -256,7 +256,7 @@ function setup(data) {
   binding.innerHTML = '<svg viewBox="0 0 64 36"><use href="#wire"/></svg>'.repeat(17)
   const chapters = [
     ['Обкладинка', cover],
-    ['Про мене', profile]
+    ['Я і те, що я створюю', profile]
   ]
   const capacity = 4
   for (let offset = 0; offset < Math.max(1, data.works.length); offset += capacity) {
