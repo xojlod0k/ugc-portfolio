@@ -8,19 +8,19 @@
       "id": "beauty",
       "title": "Відео портфоліо 1",
       "type": "video",
-      "src": "uploads/f588cd03c72ff2acd543d93e.mp4",
+      "src": "uploads/video1.mp4",
       "demo": false
     },
     {
       "title": "Відео портфоліо 2",
       "type": "video",
-      "src": "uploads/41005142a6e530ce48daf0bd.mp4",
+      "src": "uploads/video2.mp4",
       "demo": false
     },
     {
       "title": "Відео портфоліо 3",
       "type": "video",
-      "src": "uploads/edb132433e1dae45c5fbec79.mp4",
+      "src": "uploads/video3.mp4",
       "demo": false
     },
     {
