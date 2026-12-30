@@ -182,6 +182,9 @@ function display(work, source) {
   }
   media.replaceChildren(content)
   document.querySelector('#caption').textContent = (work.demo ? 'Демо · ' : '') + (work.title || '')
+  const subcaption = document.querySelector('#subcaption')
+  subcaption.textContent = work.subtitle || ''
+  subcaption.hidden = !work.subtitle
   viewer.showModal()
   if (video && content.src) {
     content.play().catch(error => {
@@ -247,7 +250,13 @@ function gallery(works) {
   page.innerHTML = '<header><h1 class="script">Галерея</h1><i class="star"></i><p class="label">Фото та відео<br>UGC Portfolio</p></header><div class="collection"></div>'
   for (const work of works) {
     const card = preview(work)
-    card.append(element('span', 'title', work.title))
+    const meta = element('span', 'meta')
+    meta.append(element('span', 'title', work.title))
+    if (work.subtitle) {
+      card.classList.add('has-sub')
+      meta.append(element('span', 'subtitle', work.subtitle))
+    }
+    card.append(meta)
     page.querySelector('.collection').append(card)
   }
   return page

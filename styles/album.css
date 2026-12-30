@@ -299,7 +299,7 @@ figcaption, .demo {
 .note p { overflow: auto; overflow-wrap: anywhere; max-height: 100%; min-height: 0; scrollbar-width: thin }
 .note .star { top: -1.6cqw; left: 43%; width: 3.3cqw; rotate: 12deg }
 .long .note { top: 7%; height: 52%; font-size: clamp(12px,1.24cqw,20px) }
-.minimal header { top: 8%; left: 8.5%; height: 48%; width: 44% }
+.minimal header { top: 8%; left: 8.5%; height: 48%; width: 44%; gap: 3.2cqw }
 .minimal .portrait { left: 55%; width: 37%; height: 80%; top: 11%; rotate: 3deg }
 .minimal .note { left: 9%; width: 54%; top: 59%; height: 34% }
 .missing { font-size: .85em; display: grid; height: 100%; place-items: center; text-align: center }
@@ -383,12 +383,26 @@ figcaption, .demo {
 .collection .print:nth-child(3) { --tilt: -4deg; top: -4% }
 .collection .print:nth-child(4) { --tilt: 5deg; top: 2% }
 .collection .print img, .collection .print .missing { height: 83% }
+.collection .print.has-sub img, .collection .print.has-sub .missing { height: 76% }
 .collection .print .demo { bottom: 22%; left: 1.6cqw }
+.collection .print.has-sub .demo { bottom: 27% }
 .collection .print .play { top: 42% }
+.collection .print.has-sub .play { top: 38% }
+.collection .meta {
+  height: 17%; display: flex; flex-direction: column; justify-content: center;
+  gap: .18em; padding-top: .32em; text-align: center; overflow: hidden;
+}
+.collection .print.has-sub .meta { height: 24% }
 .collection .title {
-  height: 17%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  overflow: hidden; overflow-wrap: anywhere; margin-top: .5em; text-align: center;
-  font-size: clamp(10px,1.22cqw,20px); line-height: 1.1;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+  font-size: clamp(10px,1.18cqw,19px); font-weight: 600; line-height: 1.12;
+}
+.collection .print.has-sub .title { -webkit-line-clamp: 1 }
+.collection .subtitle {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+  font-size: clamp(8.5px,.86cqw,13.5px); line-height: 1.18; opacity: .76;
 }
 .collection:has(> :only-child) { grid-template-columns: 25% }
 .collection:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2,25%) }
@@ -407,8 +421,12 @@ figcaption, .demo {
 .media { background: #100d0b; color: white; display: grid; place-items: center }
 .media > * { height: clamp(22svh, calc(var(--frame) / var(--ratio)), 75svh); width: var(--frame); object-fit: contain }
 #caption {
-  font: 400 15px Plex; padding: 12px 0 3px; text-align: center;
+  font: 600 16px Plex; padding: 12px 0 3px; text-align: center;
   width: var(--frame); overflow-wrap: anywhere;
+}
+#subcaption {
+  font: 400 13.5px/1.35 Plex; padding: 0 0 4px; text-align: center;
+  width: var(--frame); overflow-wrap: anywhere; opacity: .78; margin: 0;
 }
 @media (max-aspect-ratio: 1/1) {
   .gallery header { inset: 6% 6% auto 12% }
@@ -420,7 +438,8 @@ figcaption, .demo {
   .collection:has(> :nth-child(2):last-child) { align-content: center; grid-template-rows: 65% }
   .collection .print { padding: 1.5cqw }
   .collection .print .demo { left: 3cqw }
-  .collection .title { font-size: max(10px, 2.9cqw) }
+  .collection .title { font-size: max(10px, 2.75cqw) }
+  .collection .subtitle { font-size: max(8.5px, 2.05cqw) }
 }
 
 

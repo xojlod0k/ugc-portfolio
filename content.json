@@ -7,7 +7,8 @@
   "works": [
     {
       "id": "video-1",
-      "title": "Відео портфоліо 1",
+      "title": "Розпаковка свічки",
+      "subtitle": "Атмосферне відео з акцентом на упаковку та деталі",
       "type": "video",
       "src": "uploads/video1.mp4",
       "poster": "uploads/video1-poster.jpg",
@@ -15,7 +16,8 @@
     },
     {
       "id": "video-2",
-      "title": "Відео портфоліо 2",
+      "title": "Розпаковка книг",
+      "subtitle": "Затишний святковий контент",
       "type": "video",
       "src": "uploads/video2.mp4",
       "poster": "uploads/video2-poster.jpg",
@@ -23,7 +25,8 @@
     },
     {
       "id": "video-3",
-      "title": "Відео портфоліо 3",
+      "title": "Атмосфера закладу",
+      "subtitle": "Інтер’єр, деталі та подача страв",
       "type": "video",
       "src": "uploads/video3.mp4",
       "poster": "uploads/video3-poster.jpg",
