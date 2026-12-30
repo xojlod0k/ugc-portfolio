@@ -44,7 +44,7 @@ function photo(src, description) {
   return image
 }
 
-function profile({ name, bio, portrait, works }) {
+function profile({ name, bio, portrait, showcase = [] }) {
   const page = element('article', 'sheet paper profile')
   page.innerHTML = `
     <header>
@@ -59,8 +59,8 @@ function profile({ name, bio, portrait, works }) {
   if (!portrait) page.querySelector('.portrait').append(element('figcaption', '', 'Демо'))
   page.querySelector('.note p').textContent = bio || 'Погортай альбом, щоб побачити добірку фото та відео.'
   if (bio?.length > 120) page.classList.add('long')
-  for (const work of works.slice(0, 4)) page.querySelector('.strip').append(preview(work))
-  if (!works.length) page.classList.add('minimal')
+  for (const item of showcase.slice(0, 4)) page.querySelector('.strip').append(preview(item))
+  if (!showcase.length) page.classList.add('minimal')
   return page
 }
 
@@ -151,12 +151,13 @@ function videoStill(work) {
 }
 
 function preview(work) {
+  const title = work.title || ''
   const frame = element('button', 'print')
-  frame.setAttribute('aria-label', work.title)
+  frame.setAttribute('aria-label', title)
   frame.setAttribute('aria-haspopup', 'dialog')
   frame.onclick = () => display(work, frame)
   const video = work.type === 'video'
-  frame.append(video && !work.poster ? videoStill(work) : photo(video ? work.poster : work.src, work.title))
+  frame.append(video && !work.poster ? videoStill(work) : photo(video ? work.poster : work.src, title))
   if (work.demo) frame.append(element('span', 'demo', 'Демо'))
   if (video) frame.append(element('span', 'play'))
   return frame
@@ -180,7 +181,7 @@ function display(work, source) {
     else queueMicrotask(content.onerror)
   }
   media.replaceChildren(content)
-  document.querySelector('#caption').textContent = (work.demo ? 'Демо · ' : '') + work.title
+  document.querySelector('#caption').textContent = (work.demo ? 'Демо · ' : '') + (work.title || '')
   viewer.showModal()
   if (video && content.src) {
     content.play().catch(error => {
@@ -354,9 +355,10 @@ function setup(data) {
 
 async function load() {
   try {
-    const response = await fetch('./content.json')
+    const response = await fetch('./content.json', { cache: 'no-store' })
     if (!response.ok) throw new Error(response.status)
     const album = await response.json()
+    album.showcase ??= []
     album.works ??= []
     setup(album)
   } catch (error) {
