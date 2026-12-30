@@ -2,32 +2,31 @@
   "name": "Валерія",
   "bio": "",
   "email": "",
-  "portrait": "uploads/efc3d76f41caa438c73ddfda.jpeg",
+  "portrait": "uploads/portrait.jpg",
+  "showcase": [],
   "works": [
     {
-      "id": "beauty",
+      "id": "video-1",
       "title": "Відео портфоліо 1",
       "type": "video",
       "src": "uploads/video1.mp4",
+      "poster": "uploads/video1-poster.jpg",
       "demo": false
     },
     {
+      "id": "video-2",
       "title": "Відео портфоліо 2",
       "type": "video",
       "src": "uploads/video2.mp4",
+      "poster": "uploads/video2-poster.jpg",
       "demo": false
     },
     {
+      "id": "video-3",
       "title": "Відео портфоліо 3",
       "type": "video",
       "src": "uploads/video3.mp4",
-      "demo": false
-    },
-    {
-      "title": "ываыва",
-      "type": "image",
-      "src": "uploads/a136cc38936eec5e01d1011d.png",
-      "poster": "uploads/a136cc38936eec5e01d1011d.png",
+      "poster": "uploads/video3-poster.jpg",
       "demo": false
     }
   ]
