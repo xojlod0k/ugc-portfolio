@@ -6,24 +6,21 @@
   "works": [
     {
       "id": "beauty",
-      "title": "У моїй косметичці",
-      "type": "image",
-      "src": "uploads/3589c33aed97cb309fb88c56.jpg",
-      "poster": "uploads/3589c33aed97cb309fb88c56.jpg",
-      "demo": true
-    },
-    {
-      "title": "Тест",
-      "type": "image",
-      "src": "uploads/67bb2b65cd0c13f59e30887f.png",
-      "poster": "uploads/511707906fa9fe1fe3e201ae.png",
+      "title": "Відео портфоліо 1",
+      "type": "video",
+      "src": "uploads/f588cd03c72ff2acd543d93e.mp4",
       "demo": false
     },
     {
-      "title": "ываваы",
-      "type": "image",
-      "src": "uploads/14a63c2cffd40867cc9ff7ab.jpg",
-      "poster": "uploads/14a63c2cffd40867cc9ff7ab.jpg",
+      "title": "Відео портфоліо 2",
+      "type": "video",
+      "src": "uploads/41005142a6e530ce48daf0bd.mp4",
+      "demo": false
+    },
+    {
+      "title": "Відео портфоліо 3",
+      "type": "video",
+      "src": "uploads/edb132433e1dae45c5fbec79.mp4",
       "demo": false
     },
     {
@@ -31,13 +28,6 @@
       "type": "image",
       "src": "uploads/a136cc38936eec5e01d1011d.png",
       "poster": "uploads/a136cc38936eec5e01d1011d.png",
-      "demo": false
-    },
-    {
-      "title": "аывываа",
-      "type": "image",
-      "src": "uploads/d7789be65816fc15483f5ff8.png",
-      "poster": "uploads/d7789be65816fc15483f5ff8.png",
       "demo": false
     }
   ]
