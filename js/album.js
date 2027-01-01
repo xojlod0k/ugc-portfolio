@@ -47,12 +47,11 @@ function profile({ name, bio, portrait, showcase = [] }) {
   page.innerHTML = `
     <header>
       <h1 class="script">Я і те, що я створюю</h1>
-      <p class="label"></p>
     </header>
     <figure class="portrait"><i class="clip"></i></figure>
     <div class="strip"></div>
     <div class="note"><i class="star"></i><p></p></div>`
-  page.querySelector('.label').textContent = name || 'UGC-креаторка'
+  if (!bio) page.querySelector('header').append(element('p', 'label', name || 'UGC-креаторка'))
   page.querySelector('.portrait').prepend(photo(portrait || 'media/portrait.webp', portrait ? 'Портрет' : 'Демопортрет'))
   if (!portrait) page.querySelector('.portrait').append(element('figcaption', '', 'Демо'))
   page.querySelector('.note p').textContent = bio || 'Погортай альбом, щоб побачити добірку фото та відео.'
