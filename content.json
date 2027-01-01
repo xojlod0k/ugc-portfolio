@@ -8,8 +8,8 @@
   "works": [
     {
       "id": "video-1",
-      "title": "Розпаковка свічки",
-      "subtitle": "Атмосферне відео з акцентом на упаковку та деталі",
+      "title": "Свічка в деталях",
+      "subtitle": "Атмосферне відео для 3s.story",
       "type": "video",
       "src": "uploads/video1.mp4",
       "poster": "uploads/video1-poster.jpg",
@@ -17,8 +17,8 @@
     },
     {
       "id": "video-2",
-      "title": "Розпаковка книг",
-      "subtitle": "Затишний святковий контент",
+      "title": "Книжковий вечір",
+      "subtitle": "Затишний святковий контент завдяки Readeat",
       "type": "video",
       "src": "uploads/video2.mp4",
       "poster": "uploads/video2-poster.jpg",
@@ -26,7 +26,7 @@
     },
     {
       "id": "video-3",
-      "title": "Атмосфера закладу",
+      "title": "Місце зі смаком",
       "subtitle": "Інтер’єр, деталі та подача страв",
       "type": "video",
       "src": "uploads/video3.mp4",
@@ -35,8 +35,8 @@
     },
     {
       "id": "video-4",
-      "title": "Розпаковка прикрас",
-      "subtitle": "Подарункова упаковка та деталі прикрас",
+      "title": "Тримач для келиха",
+      "subtitle": "Подарункова упаковка й деталі аксесуара Dolista",
       "type": "video",
       "src": "uploads/video4.mp4",
       "poster": "uploads/video4-poster.jpg",
