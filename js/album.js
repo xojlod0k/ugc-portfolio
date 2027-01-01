@@ -20,14 +20,12 @@ function element(tag, className, text) {
   return node
 }
 
-function cover({ name }) {
+function cover() {
   const page = element('article', 'sheet dark cover')
   page.innerHTML = `
     <div class="corners label"><span>UGC-креаторка<br>Фото та відео</span><span>Контент<br>для брендів</span></div>
     <h1 class="script signature" lang="en"><span>UGC</span> <span>Portfolio</span></h1>
-    <div class="footnote label">Портфоліо<br>UGC-креаторки</div>
     <i class="star"></i><i class="star"></i><i class="star"></i>`
-  if (name) page.querySelector('.footnote').textContent = name
   return page
 }
 
@@ -219,7 +217,7 @@ for (const dialog of [viewer, toc]) {
   })
 }
 
-function contacts({ name, email }) {
+function contacts({ name, email, instagram }) {
   const page = element('article', 'sheet paper contacts')
   page.innerHTML = `
     <div class="swatch dark"></div>
@@ -228,15 +226,24 @@ function contacts({ name, email }) {
       <p class="label">Для співпраці</p>
       <h1 class="script">Контакти</h1>
       <i class="star"></i>
+      <div class="contact-links"></div>
     </div>`
   page.querySelector('.postcard').append(element('p', 'script', 'Дякую!'))
   const address = page.querySelector('.address')
   if (name) address.querySelector('.label').textContent = name
+  const links = address.querySelector('.contact-links')
+  if (typeof instagram === 'string' && /^@?[a-z0-9_](?:[a-z0-9._]{0,28}[a-z0-9_])?$/i.test(instagram)) {
+    const handle = instagram.replace(/^@/, '')
+    const link = element('a', '', '@' + handle)
+    link.href = 'https://www.instagram.com/' + handle + '/'
+    links.append(link)
+  }
   if (/^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email)) {
     const link = element('a', '', email)
     link.href = 'mailto:' + email
-    address.append(link)
-  } else address.append(element('p', 'pending', 'Адреса для зв’язку з’явиться згодом'))
+    links.append(link)
+  }
+  if (!links.childElementCount) links.append(element('p', 'pending', 'Адреса для зв’язку з’явиться згодом'))
   return page
 }
 

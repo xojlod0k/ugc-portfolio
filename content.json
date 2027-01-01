@@ -1,7 +1,8 @@
 {
   "name": "Валерія",
   "bio": "",
-  "email": "",
+  "email": "mykhliklerka@gmail.com",
+  "instagram": "vvaleria.xx",
   "portrait": "uploads/portrait.jpg",
   "showcase": [],
   "works": [
@@ -30,6 +31,15 @@
       "type": "video",
       "src": "uploads/video3.mp4",
       "poster": "uploads/video3-poster.jpg",
+      "demo": false
+    },
+    {
+      "id": "video-4",
+      "title": "Розпаковка прикрас",
+      "subtitle": "Подарункова упаковка та деталі прикрас",
+      "type": "video",
+      "src": "uploads/video4.mp4",
+      "poster": "uploads/video4-poster.jpg",
       "demo": false
     }
   ]
